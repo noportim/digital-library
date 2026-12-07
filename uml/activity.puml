@@ -1,0 +1,41 @@
+@startuml
+title Получение книги в библиотеке
+
+skinparam backgroundColor #F7F8F4
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam roundcorner 10
+skinparam activityBackgroundColor #E7F0E9
+skinparam activityBorderColor #275D4C
+skinparam activityDiamondBackgroundColor #FFFFFF
+skinparam activityDiamondBorderColor #275D4C
+skinparam activityStartColor #275D4C
+skinparam activityEndColor #275D4C
+skinparam ArrowColor #64726B
+
+start
+:Войти в систему;
+
+repeat
+  :Просмотреть каталог;
+  :Выбрать книгу;
+  :Проверить наличие экземпляра;
+repeat while (Экземпляр доступен\nдля получения?) is (нет) not (да)
+
+:Отправить заявку на выдачу;
+:Прийти в библиотеку;
+:Проверить заявку,\nэкземпляр и количество книг на руках;
+
+if (Заявка действительна,\nэкземпляр доступен\nи книг на руках меньше 3?) then (да)
+  :Подтвердить выдачу книги;
+  :Установить срок возврата\nчерез 14 дней;
+  :Отметить экземпляр как выданный;
+  :Завершить заявку\nи связанную бронь;
+  :Получить книгу;
+else (нет)
+  :Сообщить причину отказа;
+endif
+
+stop
+@enduml

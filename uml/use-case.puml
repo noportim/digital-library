@@ -1,0 +1,47 @@
+@startuml
+title Цифровая библиотека — Use Case
+left to right direction
+
+skinparam backgroundColor #F7F8F4
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam usecaseBackgroundColor #E7F0E9
+skinparam usecaseBorderColor #275D4C
+skinparam actorBorderColor #275D4C
+skinparam rectangleBorderColor #275D4C
+skinparam ArrowColor #64726B
+
+actor "Читатель" as Reader
+actor "Библиотекарь" as Librarian
+
+rectangle "Цифровая библиотека" {
+  usecase "Войти в систему" as Login
+  usecase "Найти и посмотреть\nкнигу" as Search
+  usecase "Забронировать книгу" as Reserve
+  usecase "Отменить бронирование" as Cancel
+  usecase "Подать заявку\nна выдачу книги" as Request
+  usecase "Посмотреть свои книги\nи сроки возврата" as MyBooks
+  usecase "Добавить или изменить\nкнигу в каталоге" as Manage
+  usecase "Посмотреть заявки" as Requests
+  usecase "Подтвердить выдачу\nкниги" as Issue
+  usecase "Оформить возврат\nкниги" as Return
+  usecase "Проверить доступность\nэкземпляра" as Check
+}
+
+Reader -- Login
+Reader -- Search
+Reader -- Reserve
+Reader -- Cancel
+Reader -- Request
+Reader -- MyBooks
+
+Login -- Librarian
+Manage -- Librarian
+Requests -- Librarian
+Issue -- Librarian
+Return -- Librarian
+
+Reserve ..> Check : <<include>>
+Issue ..> Check : <<include>>
+@enduml
